@@ -1,0 +1,19 @@
+version: "3.9"
+
+volumes:
+  bimdata:
+
+services:
+    bimserver:
+      restart: always
+      build : 
+        context: . 
+        dockerfile: Dockerfile
+      container_name: bimserver
+      volumes:
+       - "bimdata:/var/bimserver/home"
+      ports:
+      - "8075:8080"
+      labels:
+      - "traefik.enable=false"
+
